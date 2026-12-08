@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Text;
 using NuciLog;
 using NuciLog.Configuration;
@@ -33,6 +34,8 @@ public sealed class NuciLoggerTests : IDisposable
         {
             File.Delete(_testLogFile);
         }
+
+        DeleteDatedLogFiles();
     }
 
     public void Dispose()
@@ -41,6 +44,19 @@ public sealed class NuciLoggerTests : IDisposable
         if (File.Exists(_testLogFile))
         {
             try { File.Delete(_testLogFile); } catch { }
+        }
+
+        DeleteDatedLogFiles();
+    }
+
+    private void DeleteDatedLogFiles()
+    {
+        string directory = Path.GetDirectoryName(_testLogFile)!;
+        string pattern = Path.GetFileName(_testLogFile) + ".*";
+
+        foreach (string datedFile in Directory.GetFiles(directory, pattern))
+        {
+            try { File.Delete(datedFile); } catch { }
         }
     }
 
@@ -608,21 +624,138 @@ public sealed class NuciLoggerTests : IDisposable
     }
 
     [Test]
-    public void Log_DirectoryDoesNotExist_ThrowsDirectoryNotFoundException()
+    public void Log_DirectoryDoesNotExist_CreatesTheDirectory()
     {
-        var nonExistentPath = Path.Combine(Path.GetTempPath(), $"nonexistent_{Guid.NewGuid()}", "log.txt");
+        var directory = Path.Combine(Path.GetTempPath(), $"created_{Guid.NewGuid()}", "nested");
+        var path = Path.Combine(directory, "log.txt");
+
+        try
+        {
+            var logger = CreateLogger(new NuciLoggerSettings
+            {
+                LogFilePath = path,
+                IsFileOutputEnabled = true,
+                MinimumLevel = LogLevel.Verbose
+            });
+
+            logger.Info("Test");
+
+            Assert.That(File.Exists(path), Is.True);
+        }
+        finally
+        {
+            if (Directory.Exists(directory))
+            {
+                Directory.Delete(directory, true);
+            }
+        }
+    }
+
+    [Test]
+    public void Log_LastWriteWasAPreviousDay_RotatesToDateSuffixedFile()
+    {
+        DateTime previousDay = DateTime.Now.Date.AddDays(-1);
+        File.WriteAllText(_testLogFile, "yesterday" + Environment.NewLine);
+        File.SetLastWriteTime(_testLogFile, previousDay.AddHours(12));
 
         var logger = CreateLogger(new NuciLoggerSettings
         {
-            LogFilePath = nonExistentPath,
+            LogFilePath = _testLogFile,
             IsFileOutputEnabled = true,
             MinimumLevel = LogLevel.Verbose
         });
 
-        Assert.Throws<DirectoryNotFoundException>(() =>
+        logger.Info("today");
+
+        string rotatedFile = _testLogFile + "." + previousDay.ToString("yyyyMMdd");
+
+        Assert.That(File.Exists(rotatedFile), Is.True);
+        Assert.That(File.ReadAllText(rotatedFile), Does.Contain("yesterday"));
+        Assert.That(File.ReadAllText(_testLogFile), Does.Contain("today"));
+
+        File.Delete(rotatedFile);
+    }
+
+    [Test]
+    public void Log_LastWriteWasTheSameDay_DoesNotRotate()
+    {
+        var logger = CreateLogger(new NuciLoggerSettings
         {
-            logger.Info("Test");
+            LogFilePath = _testLogFile,
+            IsFileOutputEnabled = true,
+            MinimumLevel = LogLevel.Verbose
         });
+
+        logger.Info("first");
+        logger.Info("second");
+
+        string todaySuffix = "." + DateTime.Now.Date.ToString("yyyyMMdd");
+
+        Assert.That(File.Exists(_testLogFile + todaySuffix), Is.False);
+    }
+
+    [Test]
+    public void Log_ExceedsRetention_LegacyFilesArePruned()
+    {
+        string[] staleFiles = new string[3];
+
+        for (int index = 0; index < 3; index++)
+        {
+            DateTime day = DateTime.Now.Date.AddDays(-(index + 2));
+            staleFiles[index] = _testLogFile + "." + day.ToString("yyyyMMdd");
+            File.WriteAllText(staleFiles[index], "stale");
+        }
+
+        var logger = CreateLogger(new NuciLoggerSettings
+        {
+            LogFilePath = _testLogFile,
+            IsFileOutputEnabled = true,
+            MinimumLevel = LogLevel.Verbose,
+            MaximumRetainedLogFiles = 2
+        });
+
+        logger.Info("today");
+
+        int remaining = staleFiles.Count(File.Exists);
+
+        Assert.That(remaining, Is.EqualTo(2));
+
+        foreach (string staleFile in staleFiles)
+        {
+            if (File.Exists(staleFile))
+            {
+                File.Delete(staleFile);
+            }
+        }
+    }
+
+    [Test]
+    public void Log_FileWriteFailureTolerated_DoesNotThrow()
+    {
+        var readOnlyDir = Path.Combine(Path.GetTempPath(), $"tolerated_{Guid.NewGuid()}");
+        Directory.CreateDirectory(readOnlyDir);
+        var readOnlyFile = Path.Combine(readOnlyDir, "readonly.log");
+        File.WriteAllText(readOnlyFile, "");
+        File.SetAttributes(readOnlyFile, FileAttributes.ReadOnly);
+
+        try
+        {
+            var logger = CreateLogger(new NuciLoggerSettings
+            {
+                LogFilePath = readOnlyFile,
+                IsFileOutputEnabled = true,
+                MinimumLevel = LogLevel.Verbose,
+                IsWriteFailureTolerated = true
+            });
+
+            Assert.That(() => logger.Info("Test"), Throws.Nothing);
+        }
+        finally
+        {
+            File.SetAttributes(readOnlyFile, FileAttributes.Normal);
+            File.Delete(readOnlyFile);
+            Directory.Delete(readOnlyDir);
+        }
     }
 
     [Test]

@@ -51,7 +51,9 @@ This documentation provides a comprehensive, implementation-grounded reference f
     "logLineFormat": "{0}｜{1}｜{2}｜{3}",
     "logFilePath": "logfile.log",
     "minimumLevel": "Info",
-    "isFileOutputEnabled": true
+    "isFileOutputEnabled": true,
+    "maximumRetainedLogFiles": 7,
+    "isWriteFailureTolerated": false
   }
 }
 ```
@@ -163,7 +165,7 @@ if (level > settings.MinimumLevel) return;
 
 | Limitation | Impact | Workaround |
 |------------|--------|------------|
-| No log rotation | Unbounded file growth | External logrotate |
+| Date-based rotation | One archive per calendar day; no compression | Raise `MaximumRetainedLogFiles` or manage files externally |
 | No async I/O | Blocks on file write | Custom logger override |
 | No structured logging | Plain text only | Custom formatter |
 | No source filtering | Global level only | Multiple loggers |

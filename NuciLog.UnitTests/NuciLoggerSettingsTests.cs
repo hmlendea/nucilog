@@ -20,6 +20,8 @@ public sealed class NuciLoggerSettingsTests
         Assert.That(settings.LogFilePath, Is.EqualTo("logfile.log"));
         Assert.That(settings.MinimumLevel, Is.EqualTo(LogLevel.Info));
         Assert.That(settings.IsFileOutputEnabled, Is.True);
+        Assert.That(settings.MaximumRetainedLogFiles, Is.Zero);
+        Assert.That(settings.IsWriteFailureTolerated, Is.False);
     }
 
     [Test]
@@ -31,7 +33,9 @@ public sealed class NuciLoggerSettingsTests
             LogLineFormat = "[{0}] {1} - {2}: {3}",
             LogFilePath = "/custom/path/log.txt",
             MinimumLevel = LogLevel.Debug,
-            IsFileOutputEnabled = false
+            IsFileOutputEnabled = false,
+            MaximumRetainedLogFiles = 14,
+            IsWriteFailureTolerated = true
         };
 
         Assert.That(settings.TimestampFormat, Is.EqualTo("HH:mm:ss"));
@@ -39,6 +43,8 @@ public sealed class NuciLoggerSettingsTests
         Assert.That(settings.LogFilePath, Is.EqualTo("/custom/path/log.txt"));
         Assert.That(settings.MinimumLevel, Is.EqualTo(LogLevel.Debug));
         Assert.That(settings.IsFileOutputEnabled, Is.False);
+        Assert.That(settings.MaximumRetainedLogFiles, Is.EqualTo(14));
+        Assert.That(settings.IsWriteFailureTolerated, Is.True);
     }
 
     [TestCase(LogLevel.Verbose)]
@@ -104,7 +110,9 @@ public sealed class NuciLoggerSettingsTests
                     "logLineFormat": "[{0}] {1} - {2}: {3}",
                     "logFilePath": "custom.log",
                     "minimumLevel": "Debug",
-                    "isFileOutputEnabled": false
+                    "isFileOutputEnabled": false,
+                    "maximumRetainedLogFiles": 14,
+                    "isWriteFailureTolerated": true
                 }
             }
             """;
@@ -121,6 +129,8 @@ public sealed class NuciLoggerSettingsTests
         Assert.That(settings.LogFilePath, Is.EqualTo("custom.log"));
         Assert.That(settings.MinimumLevel, Is.EqualTo(LogLevel.Debug));
         Assert.That(settings.IsFileOutputEnabled, Is.False);
+        Assert.That(settings.MaximumRetainedLogFiles, Is.EqualTo(14));
+        Assert.That(settings.IsWriteFailureTolerated, Is.True);
     }
 
     [Test]
@@ -146,6 +156,8 @@ public sealed class NuciLoggerSettingsTests
         Assert.That(settings.LogFilePath, Is.EqualTo("logfile.log"));
         Assert.That(settings.MinimumLevel, Is.EqualTo(LogLevel.Warn));
         Assert.That(settings.IsFileOutputEnabled, Is.True);
+        Assert.That(settings.MaximumRetainedLogFiles, Is.Zero);
+        Assert.That(settings.IsWriteFailureTolerated, Is.False);
     }
 
     [Test]

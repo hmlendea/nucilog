@@ -321,7 +321,9 @@ logger.WithSourceContext("MyClass").Log(LogLevel.Info, () => "Message");
     "logLineFormat": "{0}|{1}|{2}|{3}",
     "logFilePath": "logfile.log",
     "minimumLevel": "Info",
-    "isFileOutputEnabled": true
+    "isFileOutputEnabled": true,
+    "maximumRetainedLogFiles": 0,
+    "isWriteFailureTolerated": false
   }
 }
 ```
