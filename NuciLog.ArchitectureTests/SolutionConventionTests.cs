@@ -81,6 +81,7 @@ namespace NuciLog.ArchitectureTests
             {
                 "NuciLog/NuciLog.csproj",
                 "NuciLog.ArchitectureTests/NuciLog.ArchitectureTests.csproj",
+                "NuciLog.IntegrationTests/NuciLog.IntegrationTests.csproj",
                 "NuciLog.UnitTests/NuciLog.UnitTests.csproj"
             }));
         }

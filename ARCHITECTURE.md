@@ -309,6 +309,16 @@ The unit test project `NuciLog.UnitTests` verifies:
 - Automatic creation of the log directory, date-based rotation to a `yyyyMMdd`-suffixed file, and pruning to `MaximumRetainedLogFiles`
 - Error propagation for `UnauthorizedAccessException`, and its suppression when `IsWriteFailureTolerated` is set
 
+The integration test project `NuciLog.IntegrationTests` exercises the library end to end:
+
+- Configuration binding from in-memory, JSON, and command-line sources, including precedence and case-insensitive keys
+- Dependency injection registration, chained fluent usage, singleton resolution, and a container-resolved logger that writes to a real file
+- Console output for every level, default and custom line and timestamp formats, source context, filtering, exceptions, and unicode content
+- File output: append behaviour, directory creation, disabled or empty paths, mirrored console and file content, and unicode persistence
+- Date-based rotation to a `yyyyMMdd`-suffixed file and retention pruning for zero, positive, and negative limits
+- Failure handling: untolerated and tolerated write failures, invalid format strings, and unreachable parent directories
+- Concurrency: parallel writes that never raise, console completeness, and level filtering under load
+
 The architecture test project `NuciLog.ArchitectureTests` verifies:
 
 - The production assembly references only the documented assemblies and no test or platform-specific assemblies
@@ -329,7 +339,7 @@ The architecture test project `NuciLog.ArchitectureTests` verifies:
 - Architecture test sources declare one type per file, block namespaces, sealed NUnit fixtures, and an assertion per test
 - Project files declare the required properties, order package references alphabetically, set the test flags, and carry complete package metadata
 - The solution uses the SDK-style structure with the documented project order and sibling project folders
-- The CI workflow triggers on push and pull request and runs restore, build, and test; the licence stays GPL-3.0-or-later; and the documentation references both test projects
+- The CI workflow triggers on push and pull request and runs restore, build, and test; the licence stays GPL-3.0-or-later; and the documentation references the test projects
 
 Execute the principal automated verification with:
 
@@ -345,7 +355,6 @@ dotnet build --no-restore
 
 Material coverage gaps:
 
-- No integration tests (the library has no external integrations beyond the console and file system)
 - No performance or benchmark tests
 - No container or end-to-end consumer tests
 
@@ -398,6 +407,7 @@ Material coverage gaps:
 | Configuration model | `NuciLog/Configuration/NuciLoggerSettings.cs` |
 | Project configuration | `NuciLog/NuciLog.csproj` |
 | Unit tests | `NuciLog.UnitTests/` |
+| Integration tests | `NuciLog.IntegrationTests/` |
 | Architecture tests | `NuciLog.ArchitectureTests/` |
 | CI/CD pipeline | `.github/workflows/dotnet.yml` |
 | User documentation | `README.md` |

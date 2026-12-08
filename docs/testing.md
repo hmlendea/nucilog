@@ -2,16 +2,33 @@
 
 ## Current Test Status
 
-The solution contains two test projects:
+The solution contains three test projects:
 
 | Project | Purpose |
 |---------|---------|
 | `NuciLog.UnitTests` | Behavioural unit tests for `NuciLogger`, `NuciLoggerSettings`, and the supported log levels |
+| `NuciLog.IntegrationTests` | End-to-end scenarios for configuration binding, dependency injection, console output, file output, rotation, retention, failure handling, and concurrency |
 | `NuciLog.ArchitectureTests` | Dependency, source-convention, project, and solution fitness rules |
 
 ```
 dotnet test --verbosity normal
-→ 277 tests pass (68 unit, 209 architecture)
+→ 339 tests pass (72 unit, 58 integration, 209 architecture)
+```
+
+## Integration Test Structure
+
+```
+NuciLog.IntegrationTests/
+├── NuciLog.IntegrationTests.csproj
+├── ConsoleOutputCapture.cs            # Per-test standard-output capture
+├── SynchronisedStringWriter.cs        # Thread-safe output buffer for concurrent tests
+├── TemporaryLogDirectory.cs           # Portable temporary log directory
+├── LoggerConsoleOutputTests.cs        # Levels, formats, context, filtering, exceptions
+├── LoggerDependencyInjectionTests.cs  # Settings binding, sources, precedence, container wiring
+├── LoggerFileOutputTests.cs           # Append, directories, disabled paths, unicode
+├── LoggerFileRotationTests.cs         # Date rotation and retention pruning
+├── LoggerFailureHandlingTests.cs       # Tolerated and untolerated failures, invalid formats
+└── LoggerConcurrencyTests.cs           # Parallel writes and filtering under load
 ```
 
 ## Test Project Structure
