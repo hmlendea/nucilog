@@ -215,10 +215,11 @@ dotnet test
 
 **Steps**:
 1. Checkout
-2. Setup .NET 10.0.x
-3. Restore
-4. Build
-5. Test
+2. Determine the .NET version from `NuciLog/NuciLog.csproj` (`net10.0` → `10.0.x`)
+3. Setup .NET with the derived version
+4. Restore
+5. Build
+6. Test
 
 **File**: `.github/workflows/security.yml`
 

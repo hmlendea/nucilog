@@ -168,7 +168,7 @@ logger.WithSourceContext("MyComponent").Log(LogLevel.Info, () => "Message");
 **Triggers**: Push/PR to master branch
 
 **Jobs**:
-- Build: Restore → Build → Test on ubuntu-latest with .NET 10.0.x
+- Build: Determine the .NET version from `NuciLog/NuciLog.csproj` → Restore → Build → Test on ubuntu-latest with the derived .NET version
 
 **Tests**: `NuciLog.UnitTests` covers the logger and settings behaviour; `NuciLog.ArchitectureTests` enforces the dependency, source, project, and solution conventions.
 

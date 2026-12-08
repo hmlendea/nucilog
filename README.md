@@ -268,7 +268,7 @@ No code generation is required or performed.
 
 | Workflow | Purpose | What it does |
 |----------|---------|--------------|
-| [ dotnet.yml ](https://github.com/hmlendea/nucilog/blob/master/.github/workflows/dotnet.yml) | .NET CI | Builds, tests, and packs the NuGet package on push to any branch and on pull request targeting the `master` branch |
+| [ dotnet.yml ](https://github.com/hmlendea/nucilog/blob/master/.github/workflows/dotnet.yml) | .NET CI | Derives the .NET version from `NuciLog/NuciLog.csproj`, then restores, builds, and runs the test suite on push and on pull request targeting the `master` branch |
 | [ security.yml ](https://github.com/hmlendea/nucilog/blob/master/.github/workflows/security.yml) | Security Scan | CodeQL analysis for C# and vulnerable package check, triggered on push and pull request targeting `master` plus a weekly schedule |
 
 ## 🗂️ Project Structure
