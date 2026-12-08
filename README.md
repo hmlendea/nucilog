@@ -48,6 +48,9 @@ NuciLog is a lightweight structured logging library for .NET applications that f
 - Configurable minimum log level filtering (Trace, Debug, Information, Warning, Error, Critical, None)
 - Console output (always enabled, unbuffered, synchronous)
 - Optional file output with configurable path (appended synchronously per entry)
+- Optional date-based log file rotation, with the previous days archived under a date suffix
+- Optional retention limit that prunes the oldest dated log files
+- Optional tolerance of file write failures so logging never interrupts the caller
 - Dependency injection integration via `IServiceCollection` extension methods
 - Configuration binding from `appsettings.json` via the Options pattern (`IOptions<NuciLoggerSettings>`)
 - Colored console output via `NuciCLI.NuciConsole`
@@ -108,7 +111,9 @@ Configure via `appsettings.json`:
     "logLineFormat": "{0}|{1}|{2}|{3}",
     "logFilePath": "logfile.log",
     "minimumLevel": "Info",
-    "isFileOutputEnabled": true
+    "isFileOutputEnabled": true,
+    "maximumRetainedLogFiles": 7,
+    "isWriteFailureTolerated": false
   }
 }
 ```
@@ -173,11 +178,14 @@ The subsequent settings are recognised:
 | `nuciLoggerSettings` | `logFilePath` | `string` | `""` | No | Destination path for file output |
 | `nuciLoggerSettings` | `minimumLevel` | `LogLevel` | `Info` | No | Minimum accepted log level (from `NuciLog.Core.LogLevel`) |
 | `nuciLoggerSettings` | `isFileOutputEnabled` | `bool` | `false` | No | Enables or disables writing logs to file |
+| `nuciLoggerSettings` | `maximumRetainedLogFiles` | `int` | `0` | No | Largest number of dated log files kept after rotation; `0` retains every file |
+| `nuciLoggerSettings` | `isWriteFailureTolerated` | `bool` | `false` | No | Ignores a failed file write instead of throwing it to the caller |
 
 ## ⚠️ Known Limitations
 
 - Single logger instance by default (singleton registration) causes `SourceContext` bleeding under concurrency
-- No log rotation, compression, or retention for file output
+- Date-based rotation keeps only one archive per calendar day; multiple rotations within a day are not distinguished
+- No compression or archiving of the dated files beyond the retention limit
 - No async I/O — all writes are synchronous and blocking
 - No structured logging (structured data, key-value pairs, or JSON output)
 - No log sampling or rate limiting

@@ -44,29 +44,32 @@
 
 **Characteristics**:
 - Conditional: requires both `IsFileOutputEnabled=true` AND non-empty `LogFilePath`
+- Creates the parent directory if it does not already exist
 - Opens, writes, closes file on every log call
 - Appends with `Environment.NewLine` (platform-specific)
-- No rotation, size limits, or archiving
-- No async I/O
+- Rotates the current file once its last write belongs to an earlier day, renaming it with a `yyyyMMdd` date suffix so the current file holds only today's entries
+- Prunes the oldest dated files once `MaximumRetainedLogFiles` is exceeded (retains every file when the value is `0` or less)
+- No compression or async I/O
 
 **Configuration**:
 ```json
 {
   "nuciLoggerSettings": {
     "isFileOutputEnabled": true,
-    "logFilePath": "logs/app.log"
+    "logFilePath": "logs/app.log",
+    "maximumRetainedLogFiles": 7,
+    "isWriteFailureTolerated": false
   }
 }
 ```
 
-**Defaults**: `IsFileOutputEnabled=true`, `LogFilePath="logfile.log"`
+**Defaults**: `IsFileOutputEnabled=true`, `LogFilePath="logfile.log"`, `MaximumRetainedLogFiles=0`, `IsWriteFailureTolerated=false`
 
 **Failure Modes**:
-- Directory doesn't exist → `DirectoryNotFoundException`
 - Permission denied → `UnauthorizedAccessException`
 - Disk full → `IOException`
 - Path invalid → `ArgumentException`
-- All exceptions propagate to caller
+- All exceptions propagate to the caller unless `IsWriteFailureTolerated` is set, in which case they are ignored
 
 ---
 
@@ -283,7 +286,9 @@ public class MyService(IOptions<NuciLoggerSettings> options) { }
     "logLineFormat": "[{0}] {1} {2}: {3}",
     "logFilePath": "logs/app.log",
     "minimumLevel": "Debug",
-    "isFileOutputEnabled": true
+    "isFileOutputEnabled": true,
+    "maximumRetainedLogFiles": 7,
+    "isWriteFailureTolerated": false
   }
 }
 ```
@@ -326,7 +331,7 @@ Constructor defaults apply first, then configuration overrides.
 
 | Capability | Status | Notes |
 |------------|--------|-------|
-| Log rotation | ❌ | File grows indefinitely |
+| Log rotation | ✅ | Rotates to a `yyyyMMdd`-suffixed file when the calendar day changes; oldest files pruned to `MaximumRetainedLogFiles` |
 | Async file I/O | ❌ | Synchronous `AppendAllText` |
 | Structured logging (JSON) | ❌ | Formatted string only |
 | Log filtering by source | ❌ | Global level only |
@@ -430,7 +435,9 @@ logger.WithSourceContext("App").Log(LogLevel.Info, () => "Started");
     "logLineFormat": "{0}｜{1}｜{2}｜{3}",
     "logFilePath": "logfile.log",
     "minimumLevel": "Info",
-    "isFileOutputEnabled": true
+    "isFileOutputEnabled": true,
+    "maximumRetainedLogFiles": 0,
+    "isWriteFailureTolerated": false
   }
 }
 ```

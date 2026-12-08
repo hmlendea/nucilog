@@ -216,21 +216,21 @@ flowchart LR
 
 | Data or Store | Owner | Representation and Storage | Lifecycle or Consistency |
 |---------------|-------|----------------------------|--------------------------|
-| `NuciLoggerSettings` | `ServiceCollectionExtensions` (registration) | POCO with 5 properties (string, string, string, LogLevel, bool); bound from JSON | Created once at startup; immutable thereafter (singleton) |
+| `NuciLoggerSettings` | `ServiceCollectionExtensions` (registration) | POCO with 7 properties (string, string, string, LogLevel, bool, long, bool); bound from JSON | Created once at startup; immutable thereafter (singleton) |
 | `SourceContext` | `NuciLog.Core.Logger` (base class) | `string` property on logger instance | Mutable; set via `WithSourceContext()`; shared across all callers (singleton logger) |
 | Log Entry (formatted string) | `NuciLogger.WriteLog` | Transient `string` per log call; format: `{timestamp}｜{source}｜{level}｜{message}` | Created per call; written to console and file; not retained |
-| Log File | `NuciLogger` (writes) | UTF-8 text file; one line per entry; `Environment.NewLine` separator | Append-only; no rotation, size limit, or retention policy |
+| Log File | `NuciLogger` (writes) | UTF-8 text file; one line per entry; `Environment.NewLine` separator | Append-only for the current day; on the first write of a new day the previous file is renamed with a `yyyyMMdd` date suffix |
 
 ## 🔌 Interfaces and Integrations
 
 | Interface or Integration | Direction | Contract | Owner | Failure Semantics |
 |--------------------------|-----------|----------|-------|-------------------|
 | `NuciLogger` (concrete type) | Inbound (consumer calls) | `WithSourceContext(string)`, `Log(LogLevel, Func<string>)` | `NuciLog` | Exceptions propagate: `FormatException`, `IOException`, `UnauthorizedAccessException`, user delegate exceptions |
-| `NuciLoggerSettings` (POCO) | Inbound (DI injects) | 5 public properties with defaults | `NuciLog` | Invalid values (bad format strings, enum) cause runtime exceptions in `WriteLog` |
-| `IConfiguration` | Inbound (startup) | Section `NuciLoggerSettings` with 5 keys | Consumer app | Missing section → defaults; invalid enum → bind exception |
+| `NuciLoggerSettings` (POCO) | Inbound (DI injects) | 7 public properties with defaults | `NuciLog` | Invalid values (bad format strings, enum) cause runtime exceptions in `WriteLog` |
+| `IConfiguration` | Inbound (startup) | Section `NuciLoggerSettings` with 7 keys | Consumer app | Missing section → defaults; invalid enum → bind exception |
 | `IServiceCollection` | Inbound (startup) | `AddNuciLoggerSettings`, `AddSingleton<NuciLogger>` | Consumer app | Null args → `ArgumentNullException` |
 | `NuciConsole.WriteLine` | Outbound | `void WriteLine(string)` | `NuciCLI` package | Exception propagates (console unavailable) |
-| `File.AppendAllText` | Outbound | `void AppendAllText(path, content)` | `System.IO` | `DirectoryNotFoundException`, `UnauthorizedAccessException`, `IOException` propagate |
+| `File.AppendAllText` | Outbound | `void AppendAllText(path, content)` | `System.IO` | `DirectoryNotFoundException`, `UnauthorizedAccessException`, `IOException` propagate unless `IsWriteFailureTolerated` is set |
 
 ## 🧭 Dependency Direction and Rules
 
@@ -278,8 +278,8 @@ flowchart TB
 |---------|----------------|---------------------------|
 | **Process topology** | Library (DLL) loaded into consumer process | No separate process; shares consumer's AppDomain/process |
 | **Deployment unit** | NuGet package (`NuciLog.1.2.1.nupkg`) | Single assembly + dependencies; `IncludeSymbols=true` for debugging |
-| **Persistent state** | Log file (optional) | File grows indefinitely; no rotation; consumer responsible for log management |
-| **Filesystem requirements** | Write access to `LogFilePath` directory | `DirectoryNotFoundException` if directory missing; `UnauthorizedAccessException` if no write permission |
+| **Persistent state** | Log file (optional) | The current file holds today's entries; on the first write of a new day the previous file is renamed with a `yyyyMMdd` suffix, and the oldest dated files are pruned once `MaximumRetainedLogFiles` is exceeded |
+| **Filesystem requirements** | Write access to `LogFilePath` directory | The parent directory is created if missing; `UnauthorizedAccessException` if no write permission |
 | **Network requirements** | None | Fully offline-capable |
 | **Scaling assumptions** | Single logger instance (singleton) per DI container | Shared `SourceContext` under concurrency; file I/O serializes per call |
 | **Startup** | DI registration + configuration binding | Synchronous; fails fast on invalid configuration |
@@ -291,7 +291,7 @@ flowchart TB
 | Contract | Owner | Invariant | Verification | Change Policy |
 |----------|-------|-----------|--------------|---------------|
 | `NuciLogger` public API | `NuciLog` | `WithSourceContext`, `Log(LogLevel, Func<string>)` signatures stable | Consumer compilation | Semantic versioning; breaking changes require major version |
-| `NuciLoggerSettings` properties | `NuciLog` | 5 properties, types, defaults unchanged | Consumer binding, serialization | Additive only; no removal or type change |
+| `NuciLoggerSettings` properties | `NuciLog` | 7 properties, types, defaults unchanged | Consumer binding, serialization | Additive only; no removal or type change |
 | `LogLineFormat` placeholders | `NuciLog` | `{0}=timestamp`, `{1}=source`, `{2}=level`, `{3}=message` | Consumer format strings | Stable; new placeholders would be additive |
 | `LogLevel` enum values | `NuciLog.Core` | Trace=0, Debug=1, Info=2, Warning=3, Error=4, Critical=5, None=6 | Level filtering logic | External package; NuciLog follows upstream |
 | `appsettings.json` section name | `NuciLog` | `nuciLoggerSettings` (case-insensitive) | Configuration binding | Stable; change would break existing configs |
@@ -306,7 +306,8 @@ The unit test project `NuciLog.UnitTests` verifies:
 - Console output formatting, custom timestamp and log-line formats, and source context
 - Conditional file output: enabled, disabled, empty, whitespace, and null paths
 - Append behaviour, unicode, newlines, empty and long messages, concurrency
-- Error propagation for `UnauthorizedAccessException` and `DirectoryNotFoundException`
+- Automatic creation of the log directory, date-based rotation to a `yyyyMMdd`-suffixed file, and pruning to `MaximumRetainedLogFiles`
+- Error propagation for `UnauthorizedAccessException`, and its suppression when `IsWriteFailureTolerated` is set
 
 The architecture test project `NuciLog.ArchitectureTests` verifies:
 
@@ -352,7 +353,7 @@ Material coverage gaps:
 
 - **Single logger instance**: `NuciLogger` registered as singleton → shared `SourceContext` across threads; context bleeding under concurrency
 - **Synchronous file I/O**: `File.AppendAllText` opens/writes/closes per log call; blocks calling thread; no buffering or batching
-- **No log rotation**: File grows unbounded; consumer must implement external rotation (logrotate, etc.)
+- **Date-based rotation**: On the first write of a new calendar day the previous file is renamed with a `yyyyMMdd` suffix; the current file therefore holds only today's entries, and the retention limit prunes the oldest dated files
 - **Local time only**: `DateTime.Now` used for timestamps; no UTC option; timezone offset included via `K` format specifier
 - **No structured logging**: Output is formatted string; no JSON, no property bags, no structured sinks
 - **No `ILogger` abstraction**: Uses custom `NuciLog.Core.Logger` base; not compatible with `Microsoft.Extensions.Logging.ILogger`

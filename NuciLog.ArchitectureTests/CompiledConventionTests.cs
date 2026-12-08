@@ -73,8 +73,10 @@ namespace NuciLog.ArchitectureTests
                 Is.EquivalentTo(new[]
                 {
                     "IsFileOutputEnabled",
+                    "IsWriteFailureTolerated",
                     "LogFilePath",
                     "LogLineFormat",
+                    "MaximumRetainedLogFiles",
                     "MinimumLevel",
                     "TimestampFormat"
                 }),

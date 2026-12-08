@@ -145,7 +145,7 @@ if (settings.IsFileOutputEnabled && !string.IsNullOrWhiteSpace(settings.LogFileP
 2. **Func<string> for message** - Lazy evaluation avoids string allocation when log level filtered out
 3. **SourceContext from base class** - Set via `WithSourceContext()` fluent method on base Logger
 4. **NuciConsole for output** - Uses NuciCLI package for console writing (supports colors, etc.)
-5. **File.AppendAllText** - Simple atomic append; no buffering, rotation, or async I/O
+5. **File.AppendAllText** - Simple atomic append; no buffering or async I/O; rotates by calendar day
 6. **Settings as singleton** - Configuration bound once at startup, immutable thereafter
 
 ## Integration Points
@@ -200,7 +200,7 @@ logger.WithSourceContext("MyComponent").Log(LogLevel.Info, () => "Message");
 
 ## Known Limitations
 
-1. **No log rotation** - File grows indefinitely
+1. **Date-based log rotation** - Renames the previous file with a `yyyyMMdd` suffix on the first write of a new day; the current file holds only today's entries, with optional retention via `MaximumRetainedLogFiles`
 2. **No async I/O** - File writes are synchronous blocking
 3. **No structured logging** - Output is formatted string, not structured data
 4. **No log filtering by source** - Only global minimum level

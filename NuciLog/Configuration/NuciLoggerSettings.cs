@@ -33,6 +33,17 @@ namespace NuciLog.Configuration
         public bool IsFileOutputEnabled { get; set; }
 
         /// <summary>
+        /// Gets or sets the largest number of dated log files that are retained after rotation.
+        /// A value of zero or less retains every file.
+        /// </summary>
+        public int MaximumRetainedLogFiles { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether a failed file write is ignored instead of thrown to the caller.
+        /// </summary>
+        public bool IsWriteFailureTolerated { get; set; }
+
+        /// <summary>
         /// Initialises a new instance of the <see cref="NuciLoggerSettings"/> class.
         /// </summary>
         public NuciLoggerSettings()
@@ -42,6 +53,8 @@ namespace NuciLog.Configuration
             LogFilePath = "logfile.log";
             MinimumLevel = LogLevel.Info;
             IsFileOutputEnabled = true;
+            MaximumRetainedLogFiles = 0;
+            IsWriteFailureTolerated = false;
         }
     }
 }
