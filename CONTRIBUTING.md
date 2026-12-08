@@ -87,6 +87,7 @@ dotnet test
 
 # Run specific test suite
 dotnet test NuciLog.UnitTests/NuciLog.UnitTests.csproj
+dotnet test NuciLog.IntegrationTests/NuciLog.IntegrationTests.csproj
 ```
 
 ### Documentation

@@ -16,6 +16,7 @@ NuciLog/
 │   └── Configuration/
 │       └── NuciLoggerSettings.cs  # Configuration model
 ├── NuciLog.UnitTests/             # Behavioural unit tests
+├── NuciLog.IntegrationTests/      # End-to-end integration tests
 ├── NuciLog.ArchitectureTests/     # Architecture and convention fitness tests
 ├── .github/workflows/dotnet.yml   # CI pipeline
 ├── .github/workflows/security.yml # CodeQL and vulnerable-package scan
@@ -170,7 +171,7 @@ logger.WithSourceContext("MyComponent").Log(LogLevel.Info, () => "Message");
 **Jobs**:
 - Build: Determine the .NET version from `NuciLog/NuciLog.csproj` → Restore → Build → Test on ubuntu-latest with the derived .NET version
 
-**Tests**: `NuciLog.UnitTests` covers the logger and settings behaviour; `NuciLog.ArchitectureTests` enforces the dependency, source, project, and solution conventions.
+**Tests**: `NuciLog.UnitTests` covers the logger and settings behaviour; `NuciLog.IntegrationTests` exercises configuration binding, dependency injection, console output, file output, rotation, retention, failure handling, and concurrency end to end; `NuciLog.ArchitectureTests` enforces the dependency, source, project, and solution conventions.
 
 ## Security Scan (.github/workflows/security.yml)
 

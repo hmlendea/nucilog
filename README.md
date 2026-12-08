@@ -258,7 +258,7 @@ As a library, NuciLog is executed by consuming applications. To test locally, cr
 dotnet test
 ```
 
-The solution contains the `NuciLog.UnitTests` project for behavioural tests and the `NuciLog.ArchitectureTests` project for dependency, source-convention, project, and solution fitness rules.
+The solution contains the `NuciLog.UnitTests` project for behavioural tests, the `NuciLog.IntegrationTests` project for end-to-end scenarios that combine configuration binding, dependency injection, console output, and file output, and the `NuciLog.ArchitectureTests` project for dependency, source-convention, project, and solution fitness rules.
 
 ### Code Generation
 
@@ -284,6 +284,7 @@ NuciLog/
 └── obj/                    # Build artifacts
 
 NuciLog.UnitTests/          # Behavioural unit tests
+NuciLog.IntegrationTests/   # End-to-end integration tests
 NuciLog.ArchitectureTests/  # Architecture and convention fitness tests
 ```
 

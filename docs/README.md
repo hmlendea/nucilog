@@ -169,7 +169,7 @@ if (level > settings.MinimumLevel) return;
 | No async I/O | Blocks on file write | Custom logger override |
 | No structured logging | Plain text only | Custom formatter |
 | No source filtering | Global level only | Multiple loggers |
-| No integration tests | No consumer end-to-end coverage | Add consumer scenario tests |
+| No performance benchmarks | No overhead measurement | Measure externally |
 | Context bleeding | Wrong source in logs | Per-context loggers |
 | Local time only | No UTC option | Custom timestamp format |
 

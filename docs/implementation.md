@@ -436,7 +436,12 @@ The unit test project `NuciLog.UnitTests` covers the following areas:
    - Singleton resolution
    - Configuration binding integration
 
-4. **Integration**
-   - Full DI container resolution
+4. **NuciLog.IntegrationTests**
+   - Configuration binding from in-memory, JSON, and command-line sources, including precedence
+   - Full DI container resolution and a container-resolved logger that writes to a real file
+   - Console and file output for every level, format, source context, and unicode content
+   - Date-based rotation and retention pruning for zero, positive, and negative limits
+   - Tolerated and untolerated write failures, invalid formats, and unreachable directories
+   - Concurrency: parallel writes, console completeness, and level filtering under load
    - appsettings.json binding
    - Multiple loggers with different contexts
