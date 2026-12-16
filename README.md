@@ -183,7 +183,7 @@ The subsequent settings are recognised:
 
 ## ⚠️ Known Limitations
 
-- Single logger instance by default (singleton registration) causes `SourceContext` bleeding under concurrency
+- Single logger instance by default (singleton registration) causes `SourceContext` bleeding under concurrency; log writes themselves are serialised by a private lock, but set the context per logger rather than mutating a shared one
 - Date-based rotation keeps only one archive per calendar day; multiple rotations within a day are not distinguished
 - No compression or archiving of the dated files beyond the retention limit
 - No async I/O — all writes are synchronous and blocking

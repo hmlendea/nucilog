@@ -198,7 +198,7 @@ public WeatherService(NuciLogger logger)
 - Stored in `Logger.SourceContext` property
 - Included in log line as `{1}` placeholder
 - Persists until changed (logger is singleton by default)
-- Not thread-safe for concurrent context changes
+- Context changes are not serialised; use one logger per context rather than mutating a shared one
 
 **Default**: Empty string (if never set)
 

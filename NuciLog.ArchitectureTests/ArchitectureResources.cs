@@ -26,6 +26,10 @@ namespace NuciLog.ArchitectureTests
                 .ToArray();
 
         internal static string ReadResource(string prefix, string relativePath)
+            => ReadRawResource(prefix, relativePath)
+                .Replace("\r\n", "\n", StringComparison.Ordinal);
+
+        internal static string ReadRawResource(string prefix, string relativePath)
         {
             string expectedName = Normalise(prefix + relativePath);
 

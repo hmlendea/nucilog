@@ -98,7 +98,9 @@ namespace NuciLog.IntegrationTests
 
             NuciLogger logger = BuildLogger(path, isWriteFailureTolerated: false);
 
-            Assert.That(() => logger.Info("Failing entry"), Throws.TypeOf<DirectoryNotFoundException>());
+            // A blocked parent surfaces as DirectoryNotFoundException on Unix and as the base
+            // IOException on Windows, so the portable contract is the IOException hierarchy.
+            Assert.That(() => logger.Info("Failing entry"), Throws.InstanceOf<IOException>());
         }
 
         public void Dispose()
