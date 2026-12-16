@@ -223,7 +223,7 @@ dotnet test
 5. Build
 6. Test
 
-**Matrix**: Linux (`ubuntu-latest`), Mac (`macos-latest`), Windows (`windows-latest`)
+**Matrix**: Linux (`ubuntu-latest`), Windows (`windows-latest`)
 
 **File**: `.github/workflows/security.yml`
 
@@ -243,6 +243,34 @@ dotnet test
 **Cadence**: Weekly
 
 **Operations**: Opens NuGet dependency pull requests, grouping test dependencies into one pull request (`deps` commit prefix, ten open pull requests at most); the `.NET` workflow validates each pull request
+
+**File**: `.github/workflows/github-release.yml`
+
+**Triggers**: Published GitHub releases
+
+**Steps**:
+1. Checkout (with full history)
+2. Determine the .NET version from `NuciLog/NuciLog.csproj` (`net10.0` → `10.0.x`)
+3. Setup .NET with the derived version
+4. Extract the version from the GitHub tag
+5. Restore
+6. Pack the NuGet package into `./nupkg`
+7. Calculate the SHA256 checksum of the package
+8. Upload the package to the GitHub Release with `gh release upload`
+9. Append the SHA256 checksum to the release notes
+
+**File**: `.github/workflows/nuget-release.yml`
+
+**Triggers**: Published GitHub releases
+
+**Steps**:
+1. Checkout (with full history)
+2. Setup .NET 10.0.x
+3. Extract the version from the GitHub tag
+4. Restore
+5. Pack the NuGet package into `./nupkg`
+6. NuGet login (OIDC to a temporary API key)
+7. Publish the package to NuGet.org
 
 ---
 
@@ -314,8 +342,10 @@ dotnet test
 
 ```
 nucilog/
-├── .github/workflows/dotnet.yml    # CI
-├── .github/workflows/security.yml  # Code scanning
+├── .github/workflows/dotnet.yml          # CI
+├── .github/workflows/github-release.yml  # GitHub Release package asset
+├── .github/workflows/nuget-release.yml   # NuGet.org publishing
+├── .github/workflows/security.yml        # Code scanning
 ├── .github/dependabot.yml          # Dependency updates
 ├── NuciLog.sln                     # Solution
 ├── NuciLog/                        # Main project
