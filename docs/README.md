@@ -238,6 +238,12 @@ dotnet test
 6. Build
 7. CodeQL analyse
 
+**File**: `.github/dependabot.yml`
+
+**Cadence**: Weekly
+
+**Operations**: Opens NuGet dependency pull requests, grouping test dependencies into one pull request (`deps` commit prefix, ten open pull requests at most); the `.NET` workflow validates each pull request
+
 ---
 
 ## Version History
@@ -310,6 +316,7 @@ dotnet test
 nucilog/
 ├── .github/workflows/dotnet.yml    # CI
 ├── .github/workflows/security.yml  # Code scanning
+├── .github/dependabot.yml          # Dependency updates
 ├── NuciLog.sln                     # Solution
 ├── NuciLog/                        # Main project
 │   ├── NuciLog.csproj              # Project config

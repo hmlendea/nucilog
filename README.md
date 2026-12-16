@@ -268,6 +268,7 @@ No code generation is required or performed.
 
 | Workflow | Purpose | What it does |
 |----------|---------|--------------|
+| [ dependabot.yml ](https://github.com/hmlendea/nucilog/blob/master/.github/dependabot.yml) | Dependency Updates | Opens pull requests weekly to refresh NuGet package references, grouping test dependencies into a single pull request; every pull request is validated by the [.NET CI workflow](https://github.com/hmlendea/nucilog/blob/master/.github/workflows/dotnet.yml) |
 | [ dotnet.yml ](https://github.com/hmlendea/nucilog/blob/master/.github/workflows/dotnet.yml) | .NET CI | Derives the .NET version from `NuciLog/NuciLog.csproj`, then restores, builds, and runs the test suite on Linux, Mac, and Windows on push and on pull request targeting the `master` branch |
 | [ security.yml ](https://github.com/hmlendea/nucilog/blob/master/.github/workflows/security.yml) | Security Scan | CodeQL analysis for C# and vulnerable package check, triggered on push and pull request targeting `master` plus a weekly schedule |
 
