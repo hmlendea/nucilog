@@ -223,6 +223,8 @@ dotnet test
 5. Build
 6. Test
 
+**Matrix**: Linux (`ubuntu-latest`), Mac (`macos-latest`), Windows (`windows-latest`)
+
 **File**: `.github/workflows/security.yml`
 
 **Triggers**: Push/PR to master plus a weekly schedule (weekly code scanning)
