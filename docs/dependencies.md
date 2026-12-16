@@ -114,6 +114,8 @@ NuciLog (1.2.1, net10.0)
 
 **Policy**: All Microsoft.Extensions packages aligned to same version (11.0.1)
 
+**Automation**: GitHub Dependabot checks the NuGet manifests weekly (`.github/dependabot.yml`) and opens pull requests carrying the `deps` commit prefix; test dependencies are grouped into a single pull request.
+
 ## License Compatibility
 
 | Package | License | Compatible with GPL-3.0? |

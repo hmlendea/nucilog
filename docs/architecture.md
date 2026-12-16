@@ -20,6 +20,7 @@ NuciLog/
 ├── NuciLog.ArchitectureTests/     # Architecture and convention fitness tests
 ├── .github/workflows/dotnet.yml   # CI pipeline
 ├── .github/workflows/security.yml # CodeQL and vulnerable-package scan
+├── .github/dependabot.yml         # Weekly NuGet dependency updates
 ├── README.md                      # User documentation
 ├── LICENSE                        # GPL-3.0-or-later
 └── docs/                          # This documentation
@@ -182,6 +183,12 @@ logger.WithSourceContext("MyComponent").Log(LogLevel.Info, () => "Message");
 **Job**: Security Scan on ubuntu-latest with .NET 10.0.x
 
 **Steps**: Restore → Vulnerable package check (`dotnet list package --vulnerable --include-transitive`) → CodeQL init (csharp) → Build → CodeQL analyse (SARIF uploaded to GitHub Code Scanning via `security-events: write`)
+
+## Dependency Updates (.github/dependabot.yml)
+
+**Cadence**: Weekly (`nuget` ecosystem, repository root)
+
+**Operations**: Opens pull requests that refresh NuGet package references, grouping test dependencies (`coverlet.collector`, `Microsoft.CodeAnalysis.CSharp`, `Microsoft.NET.Test.Sdk`, `Moq`, `NUnit`, `NUnit3TestAdapter`, `TngTech.ArchUnitNET.NUnit`) into a single pull request; up to ten pull requests may remain open concurrently, and commits carry the `deps` prefix. Every pull request is validated by the `.NET` workflow.
 
 ## Versioning & Packaging
 
