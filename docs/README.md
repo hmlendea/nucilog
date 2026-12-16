@@ -151,9 +151,9 @@ if (level > settings.MinimumLevel) return;
 | `{3}` | Message (from func) |
 
 ### 4. Thread Safety
-- **Not thread-safe**: `SourceContext` mutable on singleton
-- **File I/O**: `AppendAllText` atomic per call but interleaves under concurrency
-- **No synchronization** in current implementation
+- **Thread-safe per logger instance**: `WriteLog` is serialised by a private `writeLock`
+- **File I/O**: `File.AppendAllText` and `NuciConsole.WriteLine` run while the lock is held, so entries never interleave or fail with a sharing violation
+- **SourceContext**: still mutable shared state; use one logger per context when contexts differ
 
 ### 5. Error Handling
 - **No try/catch** in `WriteLog`
@@ -172,6 +172,8 @@ if (level > settings.MinimumLevel) return;
 | No performance benchmarks | No overhead measurement | Measure externally |
 | Context bleeding | Wrong source in logs | Per-context loggers |
 | Local time only | No UTC option | Custom timestamp format |
+
+**Note**: A logger instance serialises its own writes; separate instances that target the same file are not coordinated.
 
 ---
 

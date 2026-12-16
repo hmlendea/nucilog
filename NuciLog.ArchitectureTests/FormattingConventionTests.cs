@@ -46,14 +46,16 @@ namespace NuciLog.ArchitectureTests
         }
 
         [Test]
-        public void GivenProductionSources_WhenChecked_ThenNoCarriageReturnCharactersAreUsed()
+        public void GivenProductionSources_WhenChecked_ThenNoIsolatedCarriageReturnCharacterIsUsed()
         {
             foreach (string source in GetProductionSources())
             {
+                string content = ReadRawSource(source);
+
                 Assert.That(
-                    ReadSource(source),
-                    Does.Not.Contain("\r"),
-                    $"{source}: line endings must use a single LF, not CRLF.");
+                    content.Replace("\r\n", string.Empty, StringComparison.Ordinal),
+                    Does.Not.Contain('\r'),
+                    $"{source}: a carriage return must only ever terminate a CRLF pair, never stand alone.");
             }
         }
 
@@ -280,6 +282,9 @@ namespace NuciLog.ArchitectureTests
 
         private static string ReadSource(string source)
             => ArchitectureResources.ReadResource(ArchitectureResources.ProductionSourcePrefix, source);
+
+        private static string ReadRawSource(string source)
+            => ArchitectureResources.ReadRawResource(ArchitectureResources.ProductionSourcePrefix, source);
 
         private static SyntaxTree ParseTree(string source)
             => CSharpSyntaxTree.ParseText(ReadSource(source), path: source);

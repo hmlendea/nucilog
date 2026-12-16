@@ -75,7 +75,8 @@ namespace NuciLog.ArchitectureTests
                 "NuciCLI",
                 "NuciLog.Core",
                 "System.ComponentModel",
-                "System.Runtime"
+                "System.Runtime",
+                "System.Threading"
             ];
 
             AssemblyName[] references = ProductionArchitecture.Assembly.GetReferencedAssemblies();

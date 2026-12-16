@@ -24,6 +24,7 @@ namespace NuciLog.ArchitectureTests
                     .DescendantNodes()
                     .OfType<MethodDeclarationSyntax>()
                     .Where(method => method.Body is not null && method.Body.Statements.Count == 1)
+                    .Where(method => !IsSoleLockStatement(method))
                     .ToArray();
 
                 Assert.That(
@@ -53,6 +54,13 @@ namespace NuciLog.ArchitectureTests
                     $"{source}: computed read-only properties must be expression-bodied (use '=>').");
             }
         }
+
+        // A synchronization body cannot be expressed as a single expression, so a method whose only
+        // statement is a lock keeps its block body.
+        private static bool IsSoleLockStatement(MethodDeclarationSyntax method)
+            => method.Body is not null &&
+                method.Body.Statements.Count == 1 &&
+                method.Body.Statements[0] is LockStatementSyntax;
 
         private static bool HasSingleStatementGetter(PropertyDeclarationSyntax property)
         {

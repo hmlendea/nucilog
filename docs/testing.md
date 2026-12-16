@@ -12,7 +12,7 @@ The solution contains three test projects:
 
 ```
 dotnet test --verbosity normal
-→ 339 tests pass (72 unit, 58 integration, 209 architecture)
+→ 340 tests pass (72 unit, 58 integration, 210 architecture)
 ```
 
 ## Integration Test Structure
@@ -462,10 +462,10 @@ public static class TestSettingsFactory
 - [ ] Null configuration throws ArgumentNullException
 - [ ] Null services throws ArgumentNullException
 
-### Concurrency (Document Current Behavior)
-- [ ] Concurrent Log calls - output may interleave
+### Concurrency (Verified)
+- [x] Concurrent Log calls - output never interleaves and never fails
 - [ ] Concurrent WithSourceContext + Log - context bleeding
-- [ ] Multiple threads, same logger - not thread-safe
+- [x] Multiple threads, same logger - writes serialised by a private lock
 
 ### Performance (Benchmark)
 - [ ] Log call overhead (filtered vs not filtered)

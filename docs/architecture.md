@@ -55,9 +55,9 @@ NuciLog/
 - `NuciCLI.NuciConsole` - console output
 - `System.IO.File` - file output
 
-**State**: Stateless (settings are immutable after construction)
+**State**: Stateless apart from a dedicated private write lock; settings are read-only after construction
 
-**Thread Safety**: Not explicitly thread-safe; `File.AppendAllText` provides atomic writes per call but concurrent calls may interleave
+**Thread Safety**: Thread-safe; every write is serialised by a private lock object, so concurrent calls cannot interleave log lines or fail with a sharing violation
 
 ### 2. NuciLoggerSettings (NuciLog/Configuration/NuciLoggerSettings.cs)
 
@@ -128,6 +128,8 @@ Logger base class (NuciLog.Core) → calls WriteLog(level, messageFunc)
     ↓
 NuciLogger.WriteLog() override
     ↓
+lock (writeLock)  // serialises every entry
+    ↓
 Level check: if (level > settings.MinimumLevel) return
     ↓
 timestamp = DateTime.Now.ToString(settings.TimestampFormat)
@@ -146,7 +148,7 @@ if (settings.IsFileOutputEnabled && !string.IsNullOrWhiteSpace(settings.LogFileP
 2. **Func<string> for message** - Lazy evaluation avoids string allocation when log level filtered out
 3. **SourceContext from base class** - Set via `WithSourceContext()` fluent method on base Logger
 4. **NuciConsole for output** - Uses NuciCLI package for console writing (supports colors, etc.)
-5. **File.AppendAllText** - Simple atomic append; no buffering or async I/O; rotates by calendar day
+5. **File.AppendAllText under a write lock** - Simple atomic append under a private lock; no buffering or async I/O; rotates by calendar day
 6. **Settings as singleton** - Configuration bound once at startup, immutable thereafter
 
 ## Integration Points
@@ -205,6 +207,6 @@ logger.WithSourceContext("MyComponent").Log(LogLevel.Info, () => "Message");
 2. **No async I/O** - File writes are synchronous blocking
 3. **No structured logging** - Output is formatted string, not structured data
 4. **No log filtering by source** - Only global minimum level
-5. **Test coverage limited to unit and architecture tests** - No integration, performance, or consumer end-to-end tests
-6. **Thread safety not guaranteed** - Concurrent writes may interleave
+5. **Test coverage limited to unit, integration, and architecture tests** - No performance or consumer end-to-end tests
+6. **Shared `SourceContext`** - Log writes are serialised by a private write lock, but `SourceContext` remains mutable shared state on a singleton logger
 7. **DateTime.Now** - Uses local time, not UTC; no ILogger abstraction

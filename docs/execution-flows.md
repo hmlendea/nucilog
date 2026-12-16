@@ -98,7 +98,7 @@ Consumer (e.g., WeatherService)
     │         │
     │         ├──► LEVEL STRING: logLevel = level.ToString().ToUpper()
     │         │
-    │         ├──► FORMAT: formattedLog = string.Format(settings.LogLineFormat, 
+    │         ├──► FORMAT: formattedLog = string.Format(settings.LogLineFormat,
     │         │              timestamp, SourceContext, logLevel, logMessage())
     │         │              │
     │         │              └──► logMessage() invoked HERE (lazy evaluation)
@@ -581,18 +581,15 @@ HTTP Response
 
 ## Concurrency Flow Analysis
 
-### Current Behavior (Unsynchronized)
+### Current Behavior (Serialised)
 
 ```
-Thread 1: logger.Log(Info, msg1) ──────────────────────►
-Thread 2: logger.Log(Warning, msg2) ─────────────────►
-Thread 3: logger.WithSourceContext("A") ──► Log(Info) ─►
-                                                    │
-                                                    ▼
-                                          INTERLEAVED OUTPUT
-                                          (console lines may mix)
-                                          (file lines may mix)
+Thread 1: logger.Log(Info, msg1) ──► lock ──► write ──► unlock
+Thread 2: logger.Log(Warning, msg2) ────────► lock ──► write ──► unlock
+Thread 3: logger.WithSourceContext("A") ──► Log(Info) ──► lock ──► write ──► unlock
 ```
+
+Every entry is written under the same private `writeLock`, so console and file lines are always whole and never mixed.
 
 ### Required for Thread Safety
 
@@ -602,7 +599,7 @@ Thread 2: lock → Log → unlock
 Thread 3: lock → WithSourceContext → Log → unlock
 ```
 
-**Not implemented** - would require synchronization wrapper or base class modification.
+**Implemented** - each logger instance serialises its writes through a private `writeLock`; only `SourceContext` changes remain uncoordinated between threads sharing one logger.
 
 ---
 
