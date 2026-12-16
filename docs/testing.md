@@ -12,7 +12,7 @@ The solution contains three test projects:
 
 ```
 dotnet test --verbosity normal
-→ 340 tests pass (72 unit, 58 integration, 210 architecture)
+→ 467 tests pass (72 unit, 58 integration, 337 architecture)
 ```
 
 ## Integration Test Structure
@@ -43,11 +43,15 @@ NuciLog.UnitTests/
 NuciLog.ArchitectureTests/
 ├── NuciLog.ArchitectureTests.csproj
 ├── ProductionArchitecture.cs                # Shared ArchUnit.NET model and selectors
-├── ArchitectureResources.cs                 # Embedded production, test, and project sources
+├── ArchitectureResources.cs                 # Embedded production, test, project, and repository sources
+├── SourceDocument.cs                        # Immutable embedded-source wrapper for convention checks
 ├── DependencyBoundaryTests.cs               # Assembly references, boundaries, statelessness
 ├── LayerDependencyTests.cs                  # Namespace boundaries, cycles, infrastructure bans
 ├── CompiledConventionTests.cs               # Compiled sealing, settings, logger, JSON, regex
+├── CompiledContractTests.cs                 # Compiled sealing, contracts, finalisers, statics
+├── PublicApiConventionTests.cs              # Public type baseline, field, optional, documentation
 ├── SourceFileConventionTests.cs             # Type/filename, namespace, braces, arity, ref/optional
+├── AdvancedSourceConventionTests.cs         # Layout thresholds, providers, primitives, punctuation
 ├── CodingConventionTests.cs                 # Explicit types, no ternaries/tuples, usings, whitespace
 ├── FormattingConventionTests.cs             # Blank lines, line endings, comments, indentation, BOM
 ├── StatementConventionTests.cs              # Unreachable code, empty catch, bare rethrow, empty bodies
@@ -55,18 +59,26 @@ NuciLog.ArchitectureTests/
 ├── MemberOrganisationTests.cs               # Accessibility, member and field ordering
 ├── MemberOrderingDetailedTests.cs           # Per-group accessibility ordering
 ├── NamingConventionTests.cs                 # Aliases, PascalCase, private fields, interfaces, booleans
+├── NamingRoleConventionTests.cs             # Role suffixes, non-Hungarian names, namespace casing
 ├── NamespaceAndUsingConventionTests.cs      # Using placement/groups, forbidden namespaces and types
 ├── NullHandlingConventionTests.cs           # is null, no '!' or '??', static Equals, safe casts
 ├── ConstantConventionTests.cs               # No const or magic literals, unique enum values
+├── CollectionAndSerialisationConventionTests.cs # Collection contracts, expressions, JSON options
+├── ConcurrencyAndResourceConventionTests.cs # Locks, async, disposal, background work
 ├── LowLevelConventionTests.cs               # Compound increments, extension methods, unsafe, goto
 ├── TypeDeclarationConventionTests.cs        # Accessibility, sealing, preview features, exceptions
 ├── DocumentationConventionTests.cs          # XML documentation on public NuGet types and members
 ├── DocumentationConsistencyTests.cs         # Summary text presence and non-empty summaries
+├── DocumentationCoverageTests.cs            # Parameter/return documentation and attribute spacing
 ├── TestSourceConventionTests.cs             # Test fixture, naming, assertions, isolation, helpers
+├── TestQualityConventionTests.cs            # Fixture sealing, case counts, isolation, assertions
+├── IntegrationTestConventionTests.cs        # Integration naming, attributes, lifecycle, portability
 ├── ArchitectureTestSourceConventionTests.cs # Architecture-test self-conventions
 ├── ProjectConventionTests.cs                # Project properties, package order, test flags, metadata
 ├── SolutionConventionTests.cs               # SDK-style solution structure and project order
-└── RepositoryConventionTests.cs             # Workflow triggers, licence, documentation references
+├── RepositoryConventionTests.cs             # Workflow triggers, licence, documentation references
+├── RepositorySecurityConventionTests.cs     # Secret, path, crypto, transport, documentation hygiene
+└── WorkflowConventionTests.cs               # Workflow pins, permissions, triggers, Dependabot
 ```
 
 ## NuciLog.UnitTests.csproj

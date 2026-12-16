@@ -12,9 +12,13 @@ namespace NuciLog.ArchitectureTests
 
         internal static string UnitTestSourcePrefix => "UnitTestSources/";
 
+        internal static string IntegrationTestSourcePrefix => "IntegrationTestSources/";
+
         internal static string ArchitectureTestSourcePrefix => "ArchitectureTestSources/";
 
         internal static string ProjectFilePrefix => "ProjectFiles/";
+
+        internal static string RepositoryFilePrefix => "RepositoryFiles/";
 
         internal static IReadOnlyList<string> GetResourcePaths(string prefix)
             => typeof(ArchitectureResources).Assembly
