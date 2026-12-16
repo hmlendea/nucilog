@@ -730,6 +730,66 @@ public sealed class NuciLoggerTests : IDisposable
     }
 
     [Test]
+    public void Log_DatedFilesAtTheRetentionLimit_KeepsEveryDatedFile()
+    {
+        string[] datedFiles = new string[2];
+
+        for (int index = 0; index < datedFiles.Length; index++)
+        {
+            DateTime day = DateTime.Now.Date.AddDays(-(index + 2));
+            datedFiles[index] = _testLogFile + "." + day.ToString("yyyyMMdd");
+            File.WriteAllText(datedFiles[index], "retained");
+        }
+
+        var logger = CreateLogger(new NuciLoggerSettings
+        {
+            LogFilePath = _testLogFile,
+            IsFileOutputEnabled = true,
+            MinimumLevel = LogLevel.Verbose,
+            MaximumRetainedLogFiles = 2
+        });
+
+        logger.Info("today");
+
+        Assert.That(datedFiles.Count(File.Exists), Is.EqualTo(2));
+
+        foreach (string datedFile in datedFiles)
+        {
+            File.Delete(datedFile);
+        }
+    }
+
+    [Test]
+    public void Log_ZeroRetention_KeepsEveryDatedFile()
+    {
+        string[] datedFiles = new string[2];
+
+        for (int index = 0; index < datedFiles.Length; index++)
+        {
+            DateTime day = DateTime.Now.Date.AddDays(-(index + 2));
+            datedFiles[index] = _testLogFile + "." + day.ToString("yyyyMMdd");
+            File.WriteAllText(datedFiles[index], "retained");
+        }
+
+        var logger = CreateLogger(new NuciLoggerSettings
+        {
+            LogFilePath = _testLogFile,
+            IsFileOutputEnabled = true,
+            MinimumLevel = LogLevel.Verbose,
+            MaximumRetainedLogFiles = 0
+        });
+
+        logger.Info("today");
+
+        Assert.That(datedFiles.Count(File.Exists), Is.EqualTo(2));
+
+        foreach (string datedFile in datedFiles)
+        {
+            File.Delete(datedFile);
+        }
+    }
+
+    [Test]
     public void Log_FileWriteFailureTolerated_DoesNotThrow()
     {
         var readOnlyDir = Path.Combine(Path.GetTempPath(), $"tolerated_{Guid.NewGuid()}");
