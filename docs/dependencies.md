@@ -4,50 +4,50 @@
 
 | Package | Version | Purpose | License |
 |---------|---------|---------|---------|
-| Microsoft.Extensions.Configuration.Abstractions | 11.0.0 | `IConfiguration`, `GetSection` | MIT |
-| Microsoft.Extensions.DependencyInjection.Abstractions | 11.0.0 | `IServiceCollection`, DI interfaces | MIT |
-| Microsoft.Extensions.Options.ConfigurationExtensions | 11.0.0 | `services.Configure<>`, `IOptions<>` | MIT |
-| Microsoft.SourceLink.GitHub | 11.0.100 | SourceLink for NuGet debugging | MIT |
-| NuciCLI | 3.0.3 | `NuciConsole.WriteLine` (colored console) | GPL-3.0-or-later |
-| NuciLog.Core | 3.1.1 | `Logger` base class, `LogLevel` enum | GPL-3.0-or-later |
+| Microsoft.Extensions.Configuration.Abstractions | 11.0.1 | `IConfiguration`, `GetSection` | MIT |
+| Microsoft.Extensions.DependencyInjection.Abstractions | 11.0.1 | `IServiceCollection`, DI interfaces | MIT |
+| Microsoft.Extensions.Options.ConfigurationExtensions | 11.0.1 | `services.Configure<>`, `IOptions<>` | MIT |
+| Microsoft.SourceLink.GitHub | 11.0.101 | SourceLink for NuGet debugging | MIT |
+| NuciCLI | 3.0.4 | `NuciConsole.WriteLine` (colored console) | GPL-3.0-or-later |
+| NuciLog.Core | 3.1.2 | `Logger` base class, `LogLevel` enum | GPL-3.0-or-later |
 
 ## Transitive Dependencies
 
-### From Microsoft.Extensions.Configuration.Abstractions (11.0.0)
+### From Microsoft.Extensions.Configuration.Abstractions (11.0.1)
 | Package | Version | Purpose |
 |---------|---------|---------|
-| Microsoft.Extensions.Primitives | 11.0.0 | `StringValues`, `StringSegment` |
+| Microsoft.Extensions.Primitives | 11.0.1 | `StringValues`, `StringSegment` |
 
-### From Microsoft.Extensions.Configuration (11.0.0) - via Binder
+### From Microsoft.Extensions.Configuration (11.0.1) - via Binder
 | Package | Version | Purpose |
 |---------|---------|---------|
-| Microsoft.Extensions.Configuration.Abstractions | 11.0.0 | (already listed) |
-| Microsoft.Extensions.Primitives | 11.0.0 | (already listed) |
+| Microsoft.Extensions.Configuration.Abstractions | 11.0.1 | (already listed) |
+| Microsoft.Extensions.Primitives | 11.0.1 | (already listed) |
 
-### From Microsoft.Extensions.Configuration.Binder (11.0.0) - via Options.ConfigurationExtensions
+### From Microsoft.Extensions.Configuration.Binder (11.0.1) - via Options.ConfigurationExtensions
 | Package | Version | Purpose |
 |---------|---------|---------|
-| Microsoft.Extensions.Configuration | 11.0.0 | Configuration root |
-| Microsoft.Extensions.Configuration.Abstractions | 11.0.0 | (already listed) |
+| Microsoft.Extensions.Configuration | 11.0.1 | Configuration root |
+| Microsoft.Extensions.Configuration.Abstractions | 11.0.1 | (already listed) |
 
-### From Microsoft.Extensions.Options (11.0.0) - via Options.ConfigurationExtensions
+### From Microsoft.Extensions.Options (11.0.1) - via Options.ConfigurationExtensions
 | Package | Version | Purpose |
 |---------|---------|---------|
-| Microsoft.Extensions.DependencyInjection.Abstractions | 11.0.0 | (already listed) |
-| Microsoft.Extensions.Primitives | 11.0.0 | (already listed) |
+| Microsoft.Extensions.DependencyInjection.Abstractions | 11.0.1 | (already listed) |
+| Microsoft.Extensions.Primitives | 11.0.1 | (already listed) |
 
-### From Microsoft.SourceLink.GitHub (11.0.100)
+### From Microsoft.SourceLink.GitHub (11.0.101)
 | Package | Version | Purpose |
 |---------|---------|---------|
-| Microsoft.SourceLink.Common | 11.0.100 | Common SourceLink infrastructure |
-| Microsoft.Build.Tasks.Git | 11.0.100 | Git tasks for SourceLink |
+| Microsoft.SourceLink.Common | 11.0.101 | Common SourceLink infrastructure |
+| Microsoft.Build.Tasks.Git | 11.0.101 | Git tasks for SourceLink |
 
-### From Microsoft.Build.Tasks.Git (11.0.100)
+### From Microsoft.Build.Tasks.Git (11.0.101)
 | Package | Version | Purpose |
 |---------|---------|---------|
-| System.IO.Hashing | 11.0.0 | Hashing algorithms (xxHash, etc.) |
+| System.IO.Hashing | 11.0.1 | Hashing algorithms (xxHash, etc.) |
 
-### From NuciCLI (3.0.3)
+### From NuciCLI (3.0.4)
 | Package | Version | Purpose |
 |---------|---------|---------|
 | NuciExtensions | 6.0.2 | Extension methods for NuciCLI |
@@ -56,26 +56,26 @@
 
 ```
 NuciLog (1.2.1, net10.0)
-├── Microsoft.Extensions.Configuration.Abstractions (11.0.0)
-│   └── Microsoft.Extensions.Primitives (11.0.0)
-├── Microsoft.Extensions.DependencyInjection.Abstractions (11.0.0)
-├── Microsoft.Extensions.Options.ConfigurationExtensions (11.0.0)
-│   ├── Microsoft.Extensions.Configuration (11.0.0)
-│   │   ├── Microsoft.Extensions.Configuration.Abstractions (11.0.0)
-│   │   └── Microsoft.Extensions.Primitives (11.0.0)
-│   ├── Microsoft.Extensions.Configuration.Binder (11.0.0)
-│   │   ├── Microsoft.Extensions.Configuration (11.0.0)
-│   │   └── Microsoft.Extensions.Configuration.Abstractions (11.0.0)
-│   └── Microsoft.Extensions.Options (11.0.0)
-│       ├── Microsoft.Extensions.DependencyInjection.Abstractions (11.0.0)
-│       └── Microsoft.Extensions.Primitives (11.0.0)
-├── Microsoft.SourceLink.GitHub (11.0.100) [PrivateAssets=all]
-│   ├── Microsoft.SourceLink.Common (11.0.100)
-│   └── Microsoft.Build.Tasks.Git (11.0.100)
-│       └── System.IO.Hashing (11.0.0)
-├── NuciCLI (3.0.3)
+├── Microsoft.Extensions.Configuration.Abstractions (11.0.1)
+│   └── Microsoft.Extensions.Primitives (11.0.1)
+├── Microsoft.Extensions.DependencyInjection.Abstractions (11.0.1)
+├── Microsoft.Extensions.Options.ConfigurationExtensions (11.0.1)
+│   ├── Microsoft.Extensions.Configuration (11.0.1)
+│   │   ├── Microsoft.Extensions.Configuration.Abstractions (11.0.1)
+│   │   └── Microsoft.Extensions.Primitives (11.0.1)
+│   ├── Microsoft.Extensions.Configuration.Binder (11.0.1)
+│   │   ├── Microsoft.Extensions.Configuration (11.0.1)
+│   │   └── Microsoft.Extensions.Configuration.Abstractions (11.0.1)
+│   └── Microsoft.Extensions.Options (11.0.1)
+│       ├── Microsoft.Extensions.DependencyInjection.Abstractions (11.0.1)
+│       └── Microsoft.Extensions.Primitives (11.0.1)
+├── Microsoft.SourceLink.GitHub (11.0.101) [PrivateAssets=all]
+│   ├── Microsoft.SourceLink.Common (11.0.101)
+│   └── Microsoft.Build.Tasks.Git (11.0.101)
+│       └── System.IO.Hashing (11.0.1)
+├── NuciCLI (3.0.4)
 │   └── NuciExtensions (6.0.2)
-└── NuciLog.Core (3.1.1)
+└── NuciLog.Core (3.1.2)
 ```
 
 ## Dependency Analysis
@@ -110,9 +110,9 @@ NuciLog (1.2.1, net10.0)
 
 | NuciLog | .NET | Config.Abstractions | DI.Abstractions | Options.ConfigExt | NuciCLI | NuciLog.Core |
 |---------|------|---------------------|-----------------|-------------------|---------|--------------|
-| 1.2.1 | 10.0 | 11.0.0 | 11.0.0 | 11.0.0 | 3.0.3 | 3.1.1 |
+| 1.2.1 | 10.0 | 11.0.1 | 11.0.1 | 11.0.1 | 3.0.4 | 3.1.2 |
 
-**Policy**: All Microsoft.Extensions packages aligned to same version (11.0.0)
+**Policy**: All Microsoft.Extensions packages aligned to same version (11.0.1)
 
 ## License Compatibility
 
@@ -131,7 +131,7 @@ NuciLog (1.2.1, net10.0)
 
 **Status**: No known vulnerable packages (`dotnet list package --vulnerable --include-transitive` reports none for any project).
 
-The previously reported `Microsoft.Build.Tasks.Git` advisory (GHSA-23fw-v26w-5fgq) is resolved by the 11.0.100 update.
+The previously reported `Microsoft.Build.Tasks.Git` advisory (GHSA-23fw-v26w-5fgq) is resolved by the 11.0.101 update.
 
 ## Package Size Analysis
 
@@ -192,17 +192,17 @@ Would require:
 When a project references NuciLog 1.2.1, it gets:
 
 **Direct Dependencies Added**:
-- Microsoft.Extensions.Configuration.Abstractions ≥ 11.0.0
-- Microsoft.Extensions.DependencyInjection.Abstractions ≥ 11.0.0
-- Microsoft.Extensions.Options.ConfigurationExtensions ≥ 11.0.0
-- NuciCLI ≥ 3.0.3
-- NuciLog.Core ≥ 3.1.1
+- Microsoft.Extensions.Configuration.Abstractions ≥ 11.0.1
+- Microsoft.Extensions.DependencyInjection.Abstractions ≥ 11.0.1
+- Microsoft.Extensions.Options.ConfigurationExtensions ≥ 11.0.1
+- NuciCLI ≥ 3.0.4
+- NuciLog.Core ≥ 3.1.2
 
 **Transitive Dependencies Added**:
-- Microsoft.Extensions.Primitives ≥ 11.0.0
-- Microsoft.Extensions.Configuration ≥ 11.0.0
-- Microsoft.Extensions.Configuration.Binder ≥ 11.0.0
-- Microsoft.Extensions.Options ≥ 11.0.0
+- Microsoft.Extensions.Primitives ≥ 11.0.1
+- Microsoft.Extensions.Configuration ≥ 11.0.1
+- Microsoft.Extensions.Configuration.Binder ≥ 11.0.1
+- Microsoft.Extensions.Options ≥ 11.0.1
 - NuciExtensions ≥ 6.0.2
 
 **Version Conflicts Possible If**:
@@ -231,18 +231,18 @@ When a project references NuciLog 1.2.1, it gets:
 
 ```mermaid
 graph TD
-    NuciLog[NuciLog 1.2.1] --> ConfigAbs[Microsoft.Extensions.Configuration.Abstractions 11.0.0]
-    NuciLog --> DIAbs[Microsoft.Extensions.DependencyInjection.Abstractions 11.0.0]
-    NuciLog --> OptConfigExt[Microsoft.Extensions.Options.ConfigurationExtensions 11.0.0]
-    NuciLog --> SourceLink[Microsoft.SourceLink.GitHub 11.0.100]
-    NuciLog --> NuciCLI[NuciCLI 3.0.3]
-    NuciLog --> NuciCore[NuciLog.Core 3.1.1]
+    NuciLog[NuciLog 1.2.1] --> ConfigAbs[Microsoft.Extensions.Configuration.Abstractions 11.0.1]
+    NuciLog --> DIAbs[Microsoft.Extensions.DependencyInjection.Abstractions 11.0.1]
+    NuciLog --> OptConfigExt[Microsoft.Extensions.Options.ConfigurationExtensions 11.0.1]
+    NuciLog --> SourceLink[Microsoft.SourceLink.GitHub 11.0.101]
+    NuciLog --> NuciCLI[NuciCLI 3.0.4]
+    NuciLog --> NuciCore[NuciLog.Core 3.1.2]
 
-    ConfigAbs --> Primitives[Microsoft.Extensions.Primitives 11.0.0]
+    ConfigAbs --> Primitives[Microsoft.Extensions.Primitives 11.0.1]
 
-    OptConfigExt --> Config[Microsoft.Extensions.Configuration 11.0.0]
-    OptConfigExt --> Binder[Microsoft.Extensions.Configuration.Binder 11.0.0]
-    OptConfigExt --> Options[Microsoft.Extensions.Options 11.0.0]
+    OptConfigExt --> Config[Microsoft.Extensions.Configuration 11.0.1]
+    OptConfigExt --> Binder[Microsoft.Extensions.Configuration.Binder 11.0.1]
+    OptConfigExt --> Options[Microsoft.Extensions.Options 11.0.1]
 
     Config --> ConfigAbs
     Config --> Primitives
@@ -253,10 +253,10 @@ graph TD
     Options --> DIAbs
     Options --> Primitives
 
-    SourceLink --> SourceLinkCommon[Microsoft.SourceLink.Common 11.0.100]
-    SourceLink --> BuildTasksGit[Microsoft.Build.Tasks.Git 11.0.100]
+    SourceLink --> SourceLinkCommon[Microsoft.SourceLink.Common 11.0.101]
+    SourceLink --> BuildTasksGit[Microsoft.Build.Tasks.Git 11.0.101]
 
-    BuildTasksGit --> Hashing[System.IO.Hashing 11.0.0]
+    BuildTasksGit --> Hashing[System.IO.Hashing 11.0.1]
 
     NuciCLI --> NuciExt[NuciExtensions 6.0.2]
 

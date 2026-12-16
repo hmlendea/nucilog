@@ -95,12 +95,12 @@ builder.Services
 
 ```
 NuciLog (net10.0)
-├── Microsoft.Extensions.Configuration.Abstractions (11.0.0)
-├── Microsoft.Extensions.DependencyInjection.Abstractions (11.0.0)
-├── Microsoft.Extensions.Options.ConfigurationExtensions (11.0.0)
-├── Microsoft.SourceLink.GitHub (11.0.100) - dev only
-├── NuciCLI (3.0.3) - provides NuciConsole
-└── NuciLog.Core (3.1.1) - provides Logger base class & LogLevel enum
+├── Microsoft.Extensions.Configuration.Abstractions (11.0.1)
+├── Microsoft.Extensions.DependencyInjection.Abstractions (11.0.1)
+├── Microsoft.Extensions.Options.ConfigurationExtensions (11.0.1)
+├── Microsoft.SourceLink.GitHub (11.0.101) - dev only
+├── NuciCLI (3.0.4) - provides NuciConsole
+└── NuciLog.Core (3.1.2) - provides Logger base class & LogLevel enum
 ```
 
 ## Configuration Flow
@@ -194,10 +194,10 @@ logger.WithSourceContext("MyComponent").Log(LogLevel.Info, () => "Message");
 
 | Package | Purpose | Version |
 |---------|---------|---------|
-| NuciLog.Core | Base Logger class, LogLevel enum | 3.1.1 |
-| NuciCLI | NuciConsole for colored console output | 3.0.3 |
-| Microsoft.Extensions.* | DI, Configuration, Options | 11.0.0 |
-| Microsoft.SourceLink.GitHub | Source linking for NuGet | 11.0.100 |
+| NuciLog.Core | Base Logger class, LogLevel enum | 3.1.2 |
+| NuciCLI | NuciConsole for colored console output | 3.0.4 |
+| Microsoft.Extensions.* | DI, Configuration, Options | 11.0.1 |
+| Microsoft.SourceLink.GitHub | Source linking for NuGet | 11.0.101 |
 
 ## Known Limitations
 

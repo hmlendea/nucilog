@@ -248,8 +248,8 @@ dotnet test
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| NuciLog.Core | 3.1.1 | Base Logger, LogLevel |
-| NuciCLI | 3.0.3 | NuciConsole, colored output |
+| NuciLog.Core | 3.1.2 | Base Logger, LogLevel |
+| NuciCLI | 3.0.4 | NuciConsole, colored output |
 | NuciExtensions | 6.0.2 | Extensions (via NuciCLI) |
 
 ---

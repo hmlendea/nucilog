@@ -243,12 +243,12 @@ public enum LogLevel
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.0" />
-    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.100" PrivateAssets="all" />
-    <PackageReference Include="NuciCLI" Version="3.0.3" />
-    <PackageReference Include="NuciLog.Core" Version="3.1.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.1" />
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="all" />
+    <PackageReference Include="NuciCLI" Version="3.0.4" />
+    <PackageReference Include="NuciLog.Core" Version="3.1.2" />
   </ItemGroup>
 </Project>
 ```
@@ -265,18 +265,18 @@ public enum LogLevel
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| Microsoft.Extensions.Configuration.Abstractions | 11.0.0 | `IConfiguration`, `GetSection` |
-| Microsoft.Extensions.DependencyInjection.Abstractions | 11.0.0 | `IServiceCollection`, `AddSingleton` |
-| Microsoft.Extensions.Options.ConfigurationExtensions | 11.0.0 | `services.Configure<>`, `IOptions<>` |
-| Microsoft.SourceLink.GitHub | 11.0.100 | SourceLink for debugging (dev only) |
-| NuciCLI | 3.0.3 | `NuciConsole.WriteLine` |
-| NuciLog.Core | 3.1.1 | `Logger` base class, `LogLevel` enum |
+| Microsoft.Extensions.Configuration.Abstractions | 11.0.1 | `IConfiguration`, `GetSection` |
+| Microsoft.Extensions.DependencyInjection.Abstractions | 11.0.1 | `IServiceCollection`, `AddSingleton` |
+| Microsoft.Extensions.Options.ConfigurationExtensions | 11.0.1 | `services.Configure<>`, `IOptions<>` |
+| Microsoft.SourceLink.GitHub | 11.0.101 | SourceLink for debugging (dev only) |
+| NuciCLI | 3.0.4 | `NuciConsole.WriteLine` |
+| NuciLog.Core | 3.1.2 | `Logger` base class, `LogLevel` enum |
 
 ---
 
 ## Base Class: NuciLog.Core.Logger (External)
 
-**Package**: `NuciLog.Core` v3.1.1
+**Package**: `NuciLog.Core` v3.1.2
 
 **Inferred Interface** (from usage in NuciLogger):
 ```csharp
