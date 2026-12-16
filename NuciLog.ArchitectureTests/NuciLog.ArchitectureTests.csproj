@@ -30,6 +30,9 @@
     <EmbeddedResource Include="../NuciLog.UnitTests/**/*.cs" Exclude="../NuciLog.UnitTests/bin/**/*.cs;../NuciLog.UnitTests/obj/**/*.cs">
       <LogicalName>UnitTestSources/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
+    <EmbeddedResource Include="../NuciLog.IntegrationTests/**/*.cs" Exclude="../NuciLog.IntegrationTests/bin/**/*.cs;../NuciLog.IntegrationTests/obj/**/*.cs">
+      <LogicalName>IntegrationTestSources/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="./**/*.cs" Exclude="./bin/**/*.cs;./obj/**/*.cs">
       <LogicalName>ArchitectureTestSources/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
@@ -41,6 +44,27 @@
     </EmbeddedResource>
     <EmbeddedResource Include="../NuciLog.UnitTests/NuciLog.UnitTests.csproj">
       <LogicalName>ProjectFiles/NuciLog.UnitTests/NuciLog.UnitTests.csproj</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="../NuciLog.IntegrationTests/NuciLog.IntegrationTests.csproj">
+      <LogicalName>ProjectFiles/NuciLog.IntegrationTests/NuciLog.IntegrationTests.csproj</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="../.github/dependabot.yml">
+      <LogicalName>RepositoryFiles/.github/dependabot.yml</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="../.github/workflows/*.yml">
+      <LogicalName>RepositoryFiles/.github/workflows/%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="../.github/FUNDING.yml">
+      <LogicalName>RepositoryFiles/.github/FUNDING.yml</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="../*.md">
+      <LogicalName>RepositoryFiles/%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="../docs/*.md">
+      <LogicalName>RepositoryFiles/docs/%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="../LICENSE">
+      <LogicalName>RepositoryFiles/LICENSE</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="./NuciLog.ArchitectureTests.csproj">
       <LogicalName>ProjectFiles/NuciLog.ArchitectureTests/NuciLog.ArchitectureTests.csproj</LogicalName>
