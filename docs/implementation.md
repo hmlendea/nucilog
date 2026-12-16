@@ -104,7 +104,7 @@ namespace NuciLog
    ```
    - Conditional on both settings
    - Appends with platform-appropriate newline
-   - `File.AppendAllText` is atomic per call but not thread-safe for concurrent calls
+   - The whole of `WriteLog` runs inside `lock (writeLock)`, so concurrent calls are serialised and cannot interleave or fail with a sharing violation
 
 ---
 
@@ -368,14 +368,14 @@ Consumer (e.g., WeatherService)
 
 | Component | Thread-Safe? | Notes |
 |-----------|--------------|-------|
-| `NuciLogger` instance | No | Shared settings readonly, but `WriteLog` not synchronized |
-| `File.AppendAllText` | Per-call atomic | Concurrent calls may interleave lines |
-| `NuciConsole.WriteLine` | Unknown | Depends on NuciCLI implementation |
+| `NuciLogger` instance | Yes | `WriteLog` is serialised by a private `writeLock` object |
+| `File.AppendAllText` | Yes (in this logger) | Called only while `writeLock` is held, so entries never interleave |
+| `NuciConsole.WriteLine` | Yes (in this logger) | Called only while `writeLock` is held |
 | `DateTime.Now` | Yes | Thread-safe |
 | `string.Format` | Yes | Pure function |
-| Settings object | Yes | Immutable after construction (singleton) |
+| Settings object | Yes | Read-only after construction (singleton) |
 
-**Recommendation**: For high-concurrency scenarios, wrap logger in a synchronized wrapper or use a dedicated logging library with async buffering.
+**Note**: Each logger instance serialises its own writes. Separate logger instances configured with the same file path are not coordinated.
 
 ---
 

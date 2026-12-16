@@ -15,87 +15,92 @@ namespace NuciLog
     /// <param name="settings">The logger configuration.</param>
     public sealed class NuciLogger(NuciLoggerSettings settings) : Logger
     {
+        private readonly object writeLock = new();
+
         /// <inheritdoc />
         protected override void WriteLog(LogLevel level, Func<string> logMessage)
         {
-            if (level > settings.MinimumLevel)
+            lock (writeLock)
             {
-                return;
-            }
-
-            string timestamp = DateTime.Now.ToString(settings.TimestampFormat);
-            string logLevel = level.ToString().ToUpper();
-            string formattedLog = string.Format(
-                settings.LogLineFormat,
-                timestamp,
-                SourceContext,
-                logLevel,
-                logMessage());
-
-            NuciConsole.WriteLine(formattedLog);
-
-            if (!settings.IsFileOutputEnabled ||
-                string.IsNullOrWhiteSpace(settings.LogFilePath))
-            {
-                return;
-            }
-
-            try
-            {
-                string path = settings.LogFilePath;
-                string? directory = Path.GetDirectoryName(Path.GetFullPath(path));
-
-                if (directory is not null)
+                if (level > settings.MinimumLevel)
                 {
-                    Directory.CreateDirectory(directory);
+                    return;
                 }
 
-                // Rotate the current file once its last write belongs to an earlier day.
-                // The last-write date, unlike in-memory state, survives a missed midnight.
-                // A device that slept through midnight therefore rotates on its next write.
-                if (File.Exists(path))
-                {
-                    DateTime lastWriteDate = File.GetLastWriteTime(path).Date;
+                string timestamp = DateTime.Now.ToString(settings.TimestampFormat);
+                string logLevel = level.ToString().ToUpper();
+                string formattedLog = string.Format(
+                    settings.LogLineFormat,
+                    timestamp,
+                    SourceContext,
+                    logLevel,
+                    logMessage());
 
-                    if (lastWriteDate != DateTime.Now.Date)
+                NuciConsole.WriteLine(formattedLog);
+
+                if (!settings.IsFileOutputEnabled ||
+                    string.IsNullOrWhiteSpace(settings.LogFilePath))
+                {
+                    return;
+                }
+
+                try
+                {
+                    string path = settings.LogFilePath;
+                    string? directory = Path.GetDirectoryName(Path.GetFullPath(path));
+
+                    if (directory is not null)
                     {
-                        string datedPath = string.Concat(
-                            path,
-                            ".",
-                            lastWriteDate.ToString("yyyyMMdd", CultureInfo.InvariantCulture));
-
-                        File.Move(path, datedPath, true);
+                        Directory.CreateDirectory(directory);
                     }
-                }
 
-                // Keep only the configured number of dated files, deleting the oldest first.
-                if (settings.MaximumRetainedLogFiles > 0 &&
-                    directory is not null &&
-                    Directory.Exists(directory))
-                {
-                    string[] datedFiles = Directory.GetFiles(
-                        directory,
-                        string.Concat(Path.GetFileName(path), ".*"));
-
-                    Array.Sort(datedFiles, StringComparer.Ordinal);
-
-                    for (int index = 0; index < datedFiles.Length - settings.MaximumRetainedLogFiles; index++)
+                    // Rotate the current file once its last write belongs to an earlier day.
+                    // The last-write date, unlike in-memory state, survives a missed midnight.
+                    // A device that slept through midnight therefore rotates on its next write.
+                    if (File.Exists(path))
                     {
-                        File.Delete(datedFiles[index]);
-                    }
-                }
+                        DateTime lastWriteDate = File.GetLastWriteTime(path).Date;
 
-                File.AppendAllText(path, string.Concat(formattedLog, Environment.NewLine));
-            }
-            catch (Exception exception) when (
-                exception is IOException ||
-                exception is UnauthorizedAccessException ||
-                exception is ArgumentException ||
-                exception is NotSupportedException)
-            {
-                if (!settings.IsWriteFailureTolerated)
+                        if (lastWriteDate != DateTime.Now.Date)
+                        {
+                            string datedPath = string.Concat(
+                                path,
+                                ".",
+                                lastWriteDate.ToString("yyyyMMdd", CultureInfo.InvariantCulture));
+
+                            File.Move(path, datedPath, true);
+                        }
+                    }
+
+                    // Keep only the configured number of dated files, deleting the oldest first.
+                    if (settings.MaximumRetainedLogFiles > 0 &&
+                        directory is not null &&
+                        Directory.Exists(directory))
+                    {
+                        string[] datedFiles = Directory.GetFiles(
+                            directory,
+                            string.Concat(Path.GetFileName(path), ".*"));
+
+                        Array.Sort(datedFiles, StringComparer.Ordinal);
+
+                        for (int index = 0; index < datedFiles.Length - settings.MaximumRetainedLogFiles; index++)
+                        {
+                            File.Delete(datedFiles[index]);
+                        }
+                    }
+
+                    File.AppendAllText(path, string.Concat(formattedLog, Environment.NewLine));
+                }
+                catch (Exception exception) when (
+                    exception is IOException ||
+                    exception is UnauthorizedAccessException ||
+                    exception is ArgumentException ||
+                    exception is NotSupportedException)
                 {
-                    throw;
+                    if (!settings.IsWriteFailureTolerated)
+                    {
+                        throw;
+                    }
                 }
             }
         }

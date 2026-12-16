@@ -128,13 +128,42 @@ namespace NuciLog.ArchitectureTests
             FieldInfo[] declaredFields = typeof(NuciLogger)
                 .GetFields(BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)
                 .Where(field => !IsCompilerGenerated(field))
+                .Where(field => !IsWriteSynchronisation(field))
                 .ToArray();
 
             Assert.That(
                 declaredFields,
                 Is.Empty,
-                "NuciLogger must use its primary-constructor parameter directly and must not declare explicit fields.");
+                "NuciLogger must use its primary-constructor parameter directly and must not declare explicit state fields.");
         }
+
+        [Test]
+        public void GivenLogger_WhenInspected_ThenItsWriteSynchronisationIsADedicatedReadonlyObject()
+        {
+            FieldInfo[] synchronisationFields = typeof(NuciLogger)
+                .GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)
+                .Where(IsWriteSynchronisation)
+                .ToArray();
+
+            Assert.That(
+                synchronisationFields,
+                Is.Not.Empty,
+                "NuciLogger must serialise its writes so that concurrent logging cannot interleave or fail.");
+
+            foreach (FieldInfo field in synchronisationFields)
+            {
+                Assert.That(field.IsInitOnly, Is.True, $"{field.Name} must be readonly.");
+                Assert.That(field.IsPrivate, Is.True, $"{field.Name} must be private.");
+                Assert.That(field.IsStatic, Is.False, $"{field.Name} must be an instance field.");
+                Assert.That(field.FieldType, Is.EqualTo(typeof(object)), $"{field.Name} must lock on a dedicated object.");
+            }
+        }
+
+        private static bool IsWriteSynchronisation(FieldInfo field)
+            => field.IsPrivate &&
+                field.IsInitOnly &&
+                !field.IsStatic &&
+                field.FieldType == typeof(object);
 
         private static bool IsCompilerGenerated(FieldInfo field)
             => field.IsDefined(typeof(System.Runtime.CompilerServices.CompilerGeneratedAttribute), false) ||
