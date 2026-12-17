@@ -12,7 +12,7 @@ The solution contains three test projects:
 
 ```
 dotnet test --verbosity normal
-→ 467 tests pass (72 unit, 58 integration, 337 architecture)
+→ 486 tests pass (91 unit, 58 integration, 337 architecture)
 ```
 
 ## Integration Test Structure
@@ -38,7 +38,7 @@ NuciLog.UnitTests/
 ├── NuciLog.UnitTests.csproj
 ├── NuciLoggerTests.cs                  # Logger behaviour (level filter, output, errors)
 ├── NuciLoggerSettingsTests.cs          # Settings defaults, mutation, configuration binding
-└── CheckLogLevel.cs                    # Supported log level enumeration
+└── CheckLogLevelTests.cs               # Supported log level enumeration
 
 NuciLog.ArchitectureTests/
 ├── NuciLog.ArchitectureTests.csproj

@@ -94,6 +94,30 @@ public sealed class NuciLoggerSettingsTests
     }
 
     [Test]
+    public void LogFilePath_AcceptsWhitespace()
+    {
+        var settings = new NuciLoggerSettings { LogFilePath = "   " };
+        Assert.That(settings.LogFilePath, Is.EqualTo("   "));
+    }
+
+    [TestCase(0)]
+    [TestCase(-1)]
+    [TestCase(14)]
+    public void MaximumRetainedLogFiles_AcceptsBoundaryValues(int value)
+    {
+        var settings = new NuciLoggerSettings { MaximumRetainedLogFiles = value };
+        Assert.That(settings.MaximumRetainedLogFiles, Is.EqualTo(value));
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public void IsWriteFailureTolerated_AcceptsBothValues(bool value)
+    {
+        var settings = new NuciLoggerSettings { IsWriteFailureTolerated = value };
+        Assert.That(settings.IsWriteFailureTolerated, Is.EqualTo(value));
+    }
+
+    [Test]
     public void IsFileOutputEnabled_CanBeDisabled()
     {
         var settings = new NuciLoggerSettings { IsFileOutputEnabled = false };
