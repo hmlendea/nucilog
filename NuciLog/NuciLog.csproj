@@ -23,7 +23,7 @@
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.1" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="all" />
     <PackageReference Include="NuciCLI" Version="3.0.4" />
-    <PackageReference Include="NuciLog.Core" Version="3.1.2" />
+    <PackageReference Include="NuciLog.Core" Version="3.1.3" />
   </ItemGroup>
 
 </Project>
